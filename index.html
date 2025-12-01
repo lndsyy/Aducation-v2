@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,
+initial-scale=1.0">
+ <title>AduCation</title>
+ <script src="https://cdn.tailwindcss.com"></script>
+ <link rel="stylesheet" href="style.css">
+ <link rel="manifest" href="aducation.js">
+ <meta name="theme-color" content="#000080">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style"
+content="black-translucent">
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+ <!-- Sidebar -->
+ <aside class="w-full md:w-64 bg-[#001440] border-r border-[#777777]
+flex flex-col justify-between p-4">
+ <div>
+ <div class="font-bold text-xl mb-4 text-center
+md:text-left">AdUcation</div>
+ <div class="flex flex-wrap md:flex-col gap-2">
+
+ <!-- Nav buttons -->
+ <button id="btnDashboard" class="w-full px-3 py-2 rounded
+bg-[#777777] hover:bg-[#555555]">Dashboard</button>
+ <button id="btnTimer" class="w-full px-3 py-2 rounded
+bg-[#777777] hover:bg-[#555555]">Timer</button>
+ <button id="btnTasks" class="w-full px-3 py-2 rounded
+bg-[#777777] hover:bg-[#555555]">Tasks</button>
+ <button id="btnPlaylist" class="w-full px-3 py-2 rounded
+bg-[#777777] hover:bg-[#555555]">Playlist</button>
+ </div>
+ </div>
+
+ <!-- Audio player at the bottom -->
+ <footer class="audio-footer mt-4">
+ <audio id="audioPlayer" controls class="w-full"></audio>
+ </footer>
+ </aside>
+
+ <main class="flex-grow p-4 md:p-6 overflow-y-auto">
+ <div id="dashboardSection">
+ <h2 class="text-2xl font-bold mb-4">Welcome Back, Student!</h2>
+
+ <!-- Header -->
+ <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+ <div class="p-4 rounded shadow text-center bg-[#777777]">
+ <p class="text-sm">Total Study Time</p>
+ <p id="studyHours" class="text-3xl font-bold
+text-white-400">0</p>
+ </div>
+ <div class="p-4 rounded shadow text-center bg-[#777777]">
+ <p class="text-sm">Total Tasks</p>
+ <p id="totalTasks" class="text-3xl font-bold
+text-white-400">0</p>
+ </div>
+ <div class="p-4 rounded shadow text-center bg-[#777777]">
+ <p class="text-sm">Pomodoro Sessions</p>
+ <p id="pomodoroSessions" class="text-3xl font-bold
+text-white-400">0</p>
+ </div>
+ </div>
+
+<!-- Task Input -->
+ <div class="p-4 rounded shadow mb-6 bg-[#777777]">
+ <h3 class="font-bold text-lg mb-3">Add New Task</h3>
+ <form id="taskForm" class="flex flex-col sm:flex-row gap-2">
+ <input id="taskName" type="text" placeholder="Task name"
+class="p-2 rounded flex-grow text-black" required>
+ <input id="taskDate" type="date" class="p-2 rounded
+text-black" required>
+ <select id="taskPriority" class="p-2 rounded text-black">
+ <option value="High">High</option>
+ <option value="Medium" selected>Medium</option>
+ <option value="Low">Low</option>
+ </select>
+ <button type="submit" class="px-4 py-2 rounded bg-[#000080]
+text-white hover:bg-[#5555aa]">Add Task</button>
+ </form>
+ </div>
+
+ <!-- Tasks Today -->
+ <div id="taskListContainer" class="p-4 rounded shadow mb-6
+bg-[#777777]">
+ <h3 class="font-bold text-lg mb-3">Tasks Today</h3>
+ <ul id="todayTasks"></ul>
+ </div>
+ <!-- Calendar -->
+
+ <div class="p-4 rounded shadow bg-[#777777]">
+ <div class="flex justify-between mb-2">
+ <button id="prevMonth" class="px-2 py-1 bg-[#001440]
+rounded">Prev</button>
+ <div id="monthYear" class="font-bold"></div>
+ <button id="nextMonth" class="px-2 py-1 bg-[#001440]
+rounded">Next</button>
+ </div>
+ <div class="grid grid-cols-7 text-xs font-bold text-[#FFFFFF]
+mb-1">
+ 
+<span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+ <span>Thu</span><span>Fri</span><span>Sat</span>
+ </div>
+ <div id="calendarDays" class="grid grid-cols-7 gap-1"></div>
+ </div>
+ </div>
+ <!-- Timer -->
+ <div id="timerSection" class="hidden mt-6">
+ <h2 class="text-2xl font-bold mb-4">Pomodoro Timer</h2>
+ <div class="p-4 rounded shadow text-center bg-[#777777]">
+ <p id="timerDisplay" class="text-4xl font-bold mb-4">25:00</p>
+ <button id="startTimer" class="px-4 py-2 bg-green-500 rounded
+hover:bg-green-400">Start</button>
+ <button id="pauseTimer" class="px-4 py-2 bg-yellow-500 rounded
+hover:bg-yellow-400 ml-2">Pause</button>
+ <button id="resetTimer" class="px-4 py-2 bg-red-500 rounded
+hover:bg-red-400 ml-2">Reset</button>
+ </div>
+ </div>
+
+ <!-- All Tasks -->
+ <div id="tasksSection" class="hidden mt-6">
+ <h2 class="text-2xl font-bold mb-4">All Tasks</h2>
+ <div id="allTasksList" class="p-4 rounded shadow
+bg-[#777777]"></div>
+ </div>
+
+ <!-- Playlist -->
+ <div id="playlistSection" class="hidden mt-6">
+ <h2 class="text-2xl font-bold mb-4">Study Playlist</h2>
+ <div class="p-4 rounded shadow bg-[#777777]">
+ <ul id="playlistSongs" class="space-y-2">
+ <li onclick="playSong('Usher - Burn.mp3')">Burn - Usher</li>
+ <li onclick="playSong('Kendrick Lamar, SZA - luther.mp3')">Luther - Kendrick Lamar, SZA</li>
+ <li onclick="playSong('Daniel Caesar - Get You.mp3')">Get You - Daniel Caesar</li>
+ <li onclick="playSong('Stickwitu - Pussycat dolls.mp3')">Stickwitu - Pussycat Dolls</li>
+ <li onclick="playSong('Heart Of A Woman - Summer Walker.mp3.mp3')">Heart of a Woman - Summer Walker</li>
+
+ </ul>
+ </div>
+ </div>
+ </main>
+ <script src="aducation.js"></script>
+</body>
+</html>
