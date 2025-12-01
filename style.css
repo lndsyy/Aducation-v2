@@ -1,0 +1,47 @@
+body {
+ font-family: 'Inter', sans-serif;
+ background-color: #001440;
+ color: #FFFFFF;
+}
+.hidden {
+ display: none;
+}
+.task-dot {
+ width: 6px; height: 6px;
+ border-radius: 50%;
+ display: inline-block;
+ margin: 0 2px;
+}
+.task-tooltip {
+ display: none;
+ position: absolute;
+ top: 2rem; left: 50%;
+ transform: translateX(-50%);
+ background-color: #979696;
+ color: white;
+ padding: 0.25rem 0.5rem;
+ border-radius: 0.25rem;
+ font-size: 0.7rem;
+ z-index: 10;
+}
+.calendar-day {
+ position: relative;
+ cursor: pointer;
+ padding: 0.5rem;
+ text-align: center;
+ border-radius: 0.25rem;
+}
+.calendar-day.today {
+ background-color: #9c9b9b;
+ color: white;
+}
+.calendar-day:hover .task-tooltip {
+ display: block;
+}
+button {
+ cursor: pointer;
+}
+footer.audio-footer {
+ background-color: #001440;
+ padding: 0.5rem; }
+
